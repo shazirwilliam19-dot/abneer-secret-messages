@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abneer's Secret Messages</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(circle at top,#14264c,#030711 65%);
+ color:white;font-family:Georgia,serif;text-align:center;
+ padding:25px 15px;
+}
+main{max-width:650px;margin:auto}
+h1{color:#8bbaff;text-shadow:0 0 15px #246bff}
+h2{color:#a9caff}
+.card{
+ background:#0b1730;border:1px solid #294d89;
+ border-radius:18px;padding:22px;margin:20px 0;
+ box-shadow:0 0 20px #102c5c;
+}
+button{
+ background:#173e80;color:white;border:1px solid #6ba3ff;
+ padding:13px 22px;border-radius:25px;font-size:16px;
+ margin:8px;cursor:pointer;
+}
+.heart{font-size:55px;color:#ff526d}
+.hidden{display:none}
+p{line-height:1.8}
+a{color:#9bc7ff}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Abneer's Secret Messages</h1>
+<p>Made with love, especially for Jessica</p>
+
+<div class="card" id="envelope">
+<div class="heart">♥</div>
+<h2>For My Special Girl, Jessica</h2>
+<p>A little surprise is waiting for you...</p>
+<button onclick="openLetter()">Open My Heart</button>
+</div>
+
+<div class="card hidden" id="letter">
+<h2>My Dearest Jessica</h2>
+<p>
+Jessica, you are not just a girl. You are someone truly
+special to me. My girl, my everything. You make me smile.
+You teach me to keep smiling in every conversation and
+in every situation. You have taught me the power of love.
+And at the end of everything, there are just three words
+I want you to know...
+</p>
+<h1>I LOVE YOU</h1>
+<p>Forever special to me.</p>
+</div>
+
+<div class="card">
+<h2>Our First Memory</h2>
+<p>Our first meetup</p>
+<h2>18 April 2025</h2>
+<p>At Church</p>
+<p id="days"></p>
+</div>
+
+<div class="card">
+<h2>Our Favourite Song</h2>
+<p>Some songs become special because of someone.</p>
+<a href="https://youtu.be/-2RAq5o5pwc?si=N2BliL4TL05HcMeM"
+target="_blank">♫ Listen to Our Song</a>
+</div>
+
+<div class="card">
+<h2>Open When You Miss Me</h2>
+<button onclick="show('miss')">Open This Letter</button>
+<p id="miss" class="hidden">
+Whenever you miss me, remember our beautiful first
+memory and know that you are someone very special to me.
+I hope our song brings a smile to your face.
+</p>
+</div>
+
+<div class="card">
+<h2>Our Future Dreams</h2>
+<p>
+I don't need every moment to be perfect. I just want
+to spend special time with you, enjoy the little things,
+laugh together and create memories we can cherish forever.
+</p>
+</div>
+
+<div class="card">
+<h2>My Promise to You</h2>
+<p>
+Jessica, I promise to always respect you and value your
+feelings. My love for you will never end. I'll always
+wish to be there for you through every walk of life.
+</p>
+</div>
+
+<div class="card">
+<h2>100 Little Reasons</h2>
+<p id="reason">You make me smile.</p>
+<button onclick="nextReason()">Next Reason ♥</button>
+</div>
+
+<div class="card">
+<h2>A Little Surprise</h2>
+<p>You are something special to me, something I never
+want to take for granted. I love you, Jessica.</p>
+<div class="heart">♥</div>
+<h2>From Abneer</h2>
+</div>
+
+</main>
+
+<script>
+function openLetter(){
+ document.getElementById("envelope").classList.add("hidden");
+ document.getElementById("letter").classList.remove("hidden");
+}
+function show(id){
+ document.getElementById(id).classList.toggle("hidden");
+}
+const reasons=[
+"You make me smile.",
+"You make ordinary moments special.",
+"Your presence matters to me.",
+"You bring happiness into my days.",
+"You are one of a kind.",
+"Your conversations make me happy.",
+"You have a special place in my heart.",
+"You inspire me to smile.",
+"You make memories beautiful.",
+"Because you are simply Jessica."
+];
+let count=0;
+function nextReason(){
+ document.getElementById("reason").innerText=
+ reasons[count%reasons.length];
+ count++;
+}
+const first=new Date("2025-04-18");
+const days=Math.floor((new Date()-first)/86400000);
+document.getElementById("days").innerText=
+ days+" days since our first meetup ♥";
+</script>
+</body>
+</html>
